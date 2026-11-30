@@ -4,35 +4,87 @@
 
 Name: Frank AI Researcher (short name: Frank). Built by Prelaunch.com. Support: support@hifrank.ai
 
-Frank runs voice interviews with your own customers in 50+ interview languages and turns them into transcripts, themes and quotes. Video and WhatsApp interviews: Coming soon. SOC 2 and GDPR compliant.
+Frank runs voice interviews with your own customers in 50+ interview languages and turns them into transcripts, themes and quotes. SOC 2 and GDPR compliant.
 
-Free plan: 60 voice minutes a month, no card required.
+Free plan: 60 voice minutes (600 credits) a month, including the 225 signup credits. No card required.
 
 Pages: https://www.hifrank.ai/pricing , https://www.hifrank.ai/mcp , https://www.hifrank.ai/docs
 
 ## Pricing and plans
 
-Free: 225 signup credits plus 60 voice minutes a month (10-minute max per interview). No credit card required.
-Included in Free: 60 voice minutes / month; 10-minute max interview length; Sentiment & thematic analysis; Video reels compilation (highlight clips of completed interviews, not a video-interview format); Unlimited anonymous viewers.
-Starter: $49/mo billed as $590/year, or $59/mo billed monthly. Included: 120 voice minutes / month; 20-minute max interview length; Full analytics suite; Average at $0.50/min.
-Growth (Most popular): $166/mo billed as $1,990/year, or $199/mo billed monthly. Included: 450 voice minutes / month; ~30 interviews (15 min each); 20-minute max interview length; Credit rollovers (30 days); Average at $0.45/min.
-Business: $312/mo billed as $3,750/year, or $375/mo billed monthly. Included: 950 voice minutes / month; ~63 interviews (15 min each); 30-minute max interview length; Everything in Growth; Average at $0.40/min.
-Yearly billing: Save 2 months.
-Enterprise: custom minute pools, SSO, API integration, and dedicated support. Book a demo.
-Students: 50% off after student status is verified.
+Free: 60 voice minutes (600 credits) per month, including the 225 signup credits. 10-minute max per interview. No credit card required.
+Included in Free: 60 voice minutes (600 credits) / month, including the 225 signup credits; ~6 interviews (10 min each); 10-minute max interview length; Sentiment & thematic analysis; Interview highlight reels (clips from completed interviews); Unlimited anonymous viewers; MCP included.
+Starter: $49.17/mo billed as $590/year, or $59/mo billed monthly. Included: 120 voice minutes / month; ~8 interviews (15 min each); 20-minute max interview length; Full analytics suite; Top-up packs available; MCP included. Effective rate: $0.49/min billed monthly, $0.41/min billed yearly, at full utilization.
+Growth (Most popular): $165.83/mo billed as $1,990/year, or $199/mo billed monthly. Included: 450 voice minutes / month; ~30 interviews (15 min each); 20-minute max interview length; Top-up packs available; MCP included. Effective rate: $0.44/min billed monthly, $0.37/min billed yearly, at full utilization.
+Business: $312.50/mo billed as $3,750/year, or $375/mo billed monthly. Included: 950 voice minutes / month; ~63 interviews (15 min each); 30-minute max interview length; Everything in Growth; Top-up packs available; MCP included. Effective rate: $0.39/min billed monthly, $0.33/min billed yearly, at full utilization.
+Effective rates: Effective rate at full utilization of the plan’s included minutes. It is not the price of additional minutes.
+Yearly billing: Save 2 months. Yearly plans are paid upfront.
+Top-up packs: $100 = 140 minutes; $250 = 350 minutes; $500 = 710 minutes; $1,000 = 1420 minutes. Top-up packs are for paid plans only. Free plan users must upgrade to purchase additional minutes. Purchased credits roll over on paid plans. Pay-as-you-go is unavailable after downgrading to Free.
+Enterprise: For higher committed volumes or enterprise requirements: custom minute pools, SSO, API integration, and dedicated support. Lower rates reflect annual volume commitments, not company size. Book a demo.
 Credits: 10 credits equals roughly 1 minute of voice interview.
-Unused credits: On Growth and above, unused credits roll over for 30 days. Free and Starter plans reset monthly.
-If minutes are exceeded: You can keep interviewing at the overage rate for your plan. There are no hard caps.
-MCP is included on every plan, including Free.
-Setup: Connect Frank through MCP at https://api.hifrank.ai/mcp. Approve access once in the browser. There is no API key to paste.
-Docs: https://www.hifrank.ai/docs/frank-mcp-connector
+Rollover: Subscription minutes reset monthly. Purchased credits roll over on paid plans.
+When minutes run out: Interviews stop when your available credit balance reaches zero. Purchase additional minutes before starting a study if needed. There is no automatic overage billing.
+MCP: MCP is included on every plan, even Free. ChatGPT app: https://chatgpt.com/plugins/plugin_asdk_app_6ad8ab4844a881919c79bb0864ffe168 Setup: https://api.hifrank.ai/mcp https://www.hifrank.ai/docs/frank-mcp-connector
+Not included: Taxes, participant recruitment and optional participant incentives are not included in these prices.
 
 ## Billing, cancellation and refunds
 
 Trial: There is no free trial on paid plans. The Free plan is the way to try Frank.
 Cancel: Cancel anytime. Your plan stays active until the end of the period you’ve paid for, and there’s no refund for the unused time.
 Plan changes: You can upgrade or downgrade at any time. When upgrading, you get immediate access to new plan features. Downgrades take effect at the next billing cycle.
-Refund: Fees are non-refundable except as stated in the Terms of Service.
+Refund: Fees are non-refundable except as stated in the Terms of Service: https://www.hifrank.ai/terms-of-service
+
+## Plan comparison
+
+Voice minutes per month: Free 60 | Starter 120 | Growth 450 | Business 950
+Credits per month: Free 600 | Starter 1,200 | Growth 4,500 | Business 9,500
+Max interview length: Free 10 minutes | Starter 20 minutes | Growth 20 minutes | Business 30 minutes
+Price, billed monthly: Free Free | Starter $59/mo | Growth $199/mo | Business $375/mo
+Price, billed yearly (paid upfront): Free Free | Starter $590/year ($49.17/mo) | Growth $1,990/year ($165.83/mo) | Business $3,750/year ($312.50/mo)
+Effective rate per minute, monthly billing: Free — | Starter $0.49 | Growth $0.44 | Business $0.39
+Effective rate per minute, yearly billing: Free — | Starter $0.41 | Growth $0.37 | Business $0.33
+Analytics: Free Sentiment & thematic analysis | Starter Full analytics suite | Growth Full analytics suite | Business Full analytics suite
+MCP (ChatGPT, Claude, Grok, Muse): Free Included | Starter Included | Growth Included | Business Included
+Top-up packs: Free Upgrade to buy | Starter Available | Growth Available | Business Available
+Subscription minutes: Free Reset monthly | Starter Reset monthly | Growth Reset monthly | Business Reset monthly
+Purchased credits: Free Not available | Starter Roll over | Growth Roll over | Business Roll over
+Interview languages: Free 50+ | Starter 50+ | Growth 50+ | Business 50+
+Security: Free GDPR compliant; private study links | Starter GDPR compliant; private study links | Growth GDPR compliant; private study links | Business GDPR compliant; private study links
+
+## Pricing FAQ
+
+What is a credit?
+10 credits equals roughly 1 minute of voice interview.
+
+What does the Free plan include?
+Free includes 60 voice minutes (600 credits) per month, including the 225 signup credits, with a 10-minute maximum per interview. No credit card required. MCP is included. To purchase additional minutes you need to upgrade to a paid plan.
+
+Can I buy more minutes?
+Yes, on paid plans. Top-up packs: $100 = 140 minutes; $250 = 350 minutes; $500 = 710 minutes; $1,000 = 1420 minutes. Free plan users must upgrade to purchase additional minutes. Purchased credits roll over on paid plans. Pay-as-you-go is unavailable after downgrading to Free.
+
+What happens when my minutes run out?
+Interviews stop when your available credit balance reaches zero. Purchase additional minutes before starting a study if needed. There is no automatic overage billing.
+
+Do unused minutes roll over?
+Subscription minutes reset monthly. Purchased credits roll over on paid plans.
+
+Can I switch plans anytime?
+Yes. You can upgrade or downgrade at any time. When upgrading, you get immediate access to new plan features. Downgrades take effect at the next billing cycle.
+
+Can I cancel anytime?
+Cancel anytime. Your plan stays active until the end of the period you’ve paid for, and there’s no refund for the unused time. See the Terms of Service (hifrank.ai/terms-of-service) for the full policy.
+
+Is there a free trial?
+There is no free trial on paid plans. The Free plan is the way to try Frank.
+
+Are taxes, recruitment and participant incentives included?
+No. Taxes, participant recruitment and optional participant incentives are not included in these prices. Interviewing your own customers uses only your plan’s minutes.
+
+What interview formats are supported?
+Frank runs voice interviews. Participants can optionally turn on their camera during a voice interview, where available. Interview highlight reels are clips from completed interviews, not a video-interview format.
+
+Is MCP included on every plan?
+Yes. MCP is included on every plan, even Free. Connect Frank to ChatGPT, Claude, Grok and Muse. Setup guide: hifrank.ai/docs/frank-mcp-connector.
 
 ## Connect Frank in 2 minutes
 

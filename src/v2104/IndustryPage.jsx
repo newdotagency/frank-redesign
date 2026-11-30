@@ -16,6 +16,7 @@ import Footer from './Footer';
 import INDUSTRIES from './industries/industries.json';
 import { siteHref } from '../lib/sitePaths';
 import { FOCUS, Rise } from './product-updates/parts';
+import MomentScene, { MOMENTS } from './MomentScene';
 
 const SIGNUP = 'https://app.hifrank.ai/signup';
 const HREFS = { home: '/', pricing: '/pricing', voice: '/ai-voice-interviewer', docs: '/docs', blog: '/blog', cases: '/case-study', comparison: '/comparison', churn: '/use-case/ai-churn-interviews', mcp: '/mcp' };
@@ -37,7 +38,11 @@ const photoScene = (src, alt) => function PhotoScene({ active, reduce }) {
 // Built once per page, so a step's picture keeps its identity between renders.
 const STEPS = {};
 const stepsOf = slug => STEPS[slug] || (STEPS[slug] = INDUSTRIES[slug].moments.map(([name, title, text, img]) => ({
-  name, title, body: [text], scene: photoScene(`/industries/${slug}/${img}.webp`, name),
+  name, title, body: [text],
+  // Ecommerce moments are the Figma scenes (photo, soft edges, floating quote card); the rest keep the live page's picture.
+  scene: slug === 'ecommerce' && MOMENTS[img]
+    ? function Scene({ active, reduce }) { return <MomentScene id={img} src={`/industries/ecommerce/figma/${img}.webp`} alt={name} active={active} reduce={reduce} />; }
+    : photoScene(`/industries/${slug}/${img}.webp`, name),
 })));
 
 function Btn({ href, children }) {

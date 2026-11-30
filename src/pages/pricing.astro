@@ -4,8 +4,15 @@ import FactsStatic from '../layouts/FactsStatic.astro';
 import Page from '../v2104/PricingPage.jsx';
 import { PRICING_FACTS, CALC_FACTS } from '../lib/facts.js';
 import { PRICING_LD, PRICING_FAQ_LD } from '../lib/jsonld.js';
+import { MATRIX, PACKS, PRICING_FAQS, usd } from '../lib/pricing.js';
+const blocks = [
+  ...CALC_FACTS, ...PRICING_FACTS,
+  { h: 'Plan comparison', table: MATRIX },
+  { h: 'Top-up packs (paid plans only)', table: { head: ['Pack price', 'Voice minutes'], rows: PACKS.map((k) => [usd(k.price), String(k.minutes)]) } },
+  { h: 'Frequently asked questions about pricing', faq: PRICING_FAQS },
+];
 ---
-<Base title="Pricing | Frank AI Researcher" description="Frank AI Researcher pricing: a Free plan with 60 voice minutes a month and no card required, plus Starter, Growth, Business and Enterprise plans for AI voice interviews." jsonld={[...PRICING_LD, PRICING_FAQ_LD]}>
+<Base title="Pricing | Frank AI Researcher" description="Frank AI Researcher pricing: a Free plan with 60 voice minutes (600 credits) a month and no card required, plus Starter, Growth, Business and Enterprise plans for AI voice interviews." jsonld={[...PRICING_LD, PRICING_FAQ_LD]}>
   <div id="root"><Page client:only="react" /></div>
-  <FactsStatic blocks={[...CALC_FACTS, ...PRICING_FACTS]} />
+  <FactsStatic blocks={blocks} />
 </Base>

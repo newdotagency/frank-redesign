@@ -20,7 +20,7 @@ import PlaybookIcon from './PlaybookIcon';
 import {
   BadgeCheck, BookOpen, Boxes, Clock3, FileText, Globe, LayoutGrid, Megaphone,
   Mic, Plug, Quote, Rocket, Scale, Search, ShieldCheck, ShoppingBag, Sparkles, Tag, TrendingUp,
-  Video, Zap, ArrowRight, PhoneCall,
+  Zap, ArrowRight, PhoneCall,
 } from 'lucide-react';
 
 import { siteHref, TEMPLATE_PATHS } from '../lib/sitePaths';
@@ -38,7 +38,6 @@ export const MENUS = {
     groups: [
       { label: 'Product', items: [
         it(Mic, 'AI Voice Interviews', 'Natural voice conversations', '/ai-voice-interviewer'),
-        it(Video, 'AI Video Interviews (Coming soon)', 'Face-to-face video conversations', '/ai-video-interviewer'),
         it(Plug, 'MCP', 'Frank inside your AI tools', '/mcp'),
       ] },
       { label: 'Features', items: [

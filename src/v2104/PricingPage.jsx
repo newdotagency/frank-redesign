@@ -15,7 +15,7 @@
 // with the scroll (reveal.jsx).
 import { useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion, useInView, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Check, GraduationCap } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import Header from '../components/Header';
 import HighlightMarker from '../components/HighlightMarker';
 import { cornerGlowGrain } from '../components/grain';
@@ -27,36 +27,15 @@ import FAQ from './FAQ';
 import FactsBlock from './FactsBlock';
 import PricingCalculator from './PricingCalculator';
 import { PRICING_FACTS } from '../lib/facts';
+import { PLANS, PACKS, MATRIX, PRICING_FAQS as FAQS, RATE_NOTE, TOPUP_NOTE, COST_NOTE, usd } from '../lib/pricing';
+import { MCP_DOCS_PATH, CHATGPT_APP, TERMS_PATH } from '../lib/links';
 import Footer from './Footer';
 
 const SIGNUP = 'https://app.hifrank.ai/signup';
 const DEMO = 'https://meetings.hubspot.com/ani-gharibyan/frank-ai-research-inplatform';
 const EASE = [0.23, 1, 0.32, 1];
 
-// Prices: [yearly, monthly] per month; billed: what the yearly plan comes to.
-const PLANS = [
-  { id: 'free', name: 'Free', blurb: 'Try AI interviews with basic features. No credit card required.', free: true,
-    cta: 'Get started free',
-    items: ['60 voice minutes / month', '~4 interviews (15 min each)', '10-minute max interview length', 'Sentiment & thematic analysis', 'Video reels compilation', 'Unlimited anonymous viewers'] },
-  { id: 'starter', name: 'Starter', blurb: 'For solo innovators & DTC brands starting out.', price: [49, 59], billed: '$590',
-    cta: 'Get started', perMin: 'Average at $0.50/min.',
-    items: ['120 voice minutes / month', '~8 interviews (15 min each)', '20-minute max interview length', '50 chat conversations', 'Full analytics suite'] },
-  { id: 'growth', name: 'Growth', blurb: 'For product teams and startups scaling their customer insights.', price: [166, 199], billed: '$1,990',
-    cta: 'Get started', perMin: 'Average at $0.45/min.', popular: true,
-    items: ['450 voice minutes / month', '~30 interviews (15 min each)', '20-minute max interview length', 'Credit rollovers (30 days)'] },
-  { id: 'business', name: 'Business', blurb: 'Advanced tools for established teams.', price: [312, 375], billed: '$3,750',
-    cta: 'Get started', perMin: 'Average at $0.40/min.',
-    items: ['950 voice minutes / month', '~63 interviews (15 min each)', '30-minute max interview length', 'Everything in Growth'] },
-];
-
-const FAQS = [
-  { mark: true, q: 'What is a credit?', a: ['10 credits equals roughly 1 minute of voice interview.'] },
-  { q: 'Can I switch plans anytime?', a: ['Yes. You can upgrade or downgrade at any time. When upgrading, you get immediate access to new plan features. Downgrades take effect at the next billing cycle.'] },
-  { q: 'What happens if I exceed my minutes?', a: ['You can keep interviewing at the overage rate for your plan. There are no hard caps — your research never stops mid-conversation.'] },
-  { q: 'Do unused credits roll over?', a: ['On Growth and above, unused credits roll over for 30 days. Free and Starter plans reset monthly.'] },
-  { mark: true, q: 'Is there a free trial?', a: ['There is no free trial on paid plans. The Free plan is the way to try Frank.'] },
-  { mark: true, q: 'What interview formats are supported?', a: ['Frank runs voice interviews. Video and WhatsApp interviews are Coming soon.'] },
-];
+// Plans, top-up packs, the comparison and the questions come from src/lib/pricing.js (one source of truth).
 
 const LBL = 'm-0 font-sans text-[12px] font-light uppercase leading-none tracking-[0.08em]';
 
@@ -120,7 +99,7 @@ function Billing({ yearly, onChange, reduce }) {
 // The price: the number rolls up into place when billing changes (reduced motion: it just swaps).
 function Price({ p, yearly, reduce, dark }) {
   if (p.free) return <p className={'m-0 font-[\'Figtree\',sans-serif] text-[44px] font-medium leading-none tracking-[-0.03em] ' + (dark ? 'text-white' : 'text-ink')}>Free</p>;
-  const n = yearly ? p.price[0] : p.price[1];
+  const n = yearly ? p.perMonthYearly : String(p.monthly);
   return (
     <p className={'m-0 flex items-start font-[\'Figtree\',sans-serif] font-medium leading-none tracking-[-0.03em] ' + (dark ? 'text-white' : 'text-ink')}>
       <span className="mt-1 text-[20px]">$</span>
@@ -139,7 +118,7 @@ function Price({ p, yearly, reduce, dark }) {
 function Plan({ p, yearly, reduce, lag }) {
   const pop = !!p.popular;
   return (
-    <Rise reduce={reduce} delay={lag}
+    <Rise reduce={reduce} delay={lag} data-agent-change=""
       className={'relative flex flex-col rounded-[24px] bg-white p-6 sm:p-7 '
         + (pop ? 'shadow-[0_0_0_2px_#a0d05f,0_24px_50px_-28px_rgba(42,50,30,0.35)]' : 'shadow-[0_0_0_1px_rgba(26,23,20,0.07),0_24px_50px_-30px_rgba(42,50,30,0.25)]')}>
       {pop && (
@@ -149,9 +128,9 @@ function Plan({ p, yearly, reduce, lag }) {
       <p className="m-0 mt-2 min-h-[42px] font-sans text-[14px] leading-[1.5] text-ink-3">{p.blurb}</p>
       <div className="mt-5"><Price p={p} yearly={yearly} reduce={reduce} /></div>
       <p className="m-0 mt-2 h-5 font-sans text-[13px] text-[#5f8f22]">
-        {p.free ? '' : yearly ? `Billed as ${p.billed}/year` : 'Billed monthly'}
+        {p.free ? '' : yearly ? `Billed as ${usd(p.yearly)}/year, paid upfront` : 'Billed monthly'}
       </p>
-      <a href={SIGNUP} {...(p.free ? {} : { 'data-agent-change': '' })}
+      <a href={SIGNUP}
         className={'mt-5 inline-flex h-11 items-center justify-center rounded-full px-5 font-sans text-[14.5px] font-medium no-underline transition-[background-color,transform] duration-200 ease-out active:scale-[0.98] ' + FOCUS + ' '
           + (pop ? 'bg-[#d1f899] text-ink hover:bg-[#c4ef84]' : p.free ? 'bg-white text-ink shadow-[inset_0_0_0_1px_rgba(26,23,20,0.14)] hover:bg-[#f6f5f1]' : 'bg-[#1a1714] text-white hover:bg-[#2a2622]')}>
         {p.cta}
@@ -165,10 +144,10 @@ function Plan({ p, yearly, reduce, lag }) {
               {t}
             </li>
           ))}
-          {p.perMin && (
+          {!p.free && (
             <li className="flex items-start gap-2.5 font-sans text-[14px] leading-[1.4] text-ink-2">
               <Check aria-hidden="true" className="mt-[2px] size-[15px] shrink-0 text-[#6fa62f]" strokeWidth={2} />
-              {p.perMin}
+              <span>Effective rate ${yearly ? p.rateYearly : p.rateMonthly}/min at full utilization<span className="block text-[12.5px] text-ink-3">Not the price of additional minutes.</span></span>
             </li>
           )}
         </ul>
@@ -272,6 +251,56 @@ function BuiltBy({ reduce }) {
   );
 }
 
+// Top-up packs (paid plans only) and the plan comparison. Both read src/lib/pricing.js.
+function TopUps() {
+  return (
+    <section aria-labelledby="pr-topup-title" className="pt-[clamp(48px,6vw,88px)]">
+      <div data-agent-change="" className="mx-auto max-w-[1312px] rounded-[28px] bg-[#fffdf3] p-6 ring-1 ring-inset ring-[#1a1714]/[0.08] sm:p-10">
+        <h2 id="pr-topup-title" className="m-0 font-['Figtree',sans-serif] text-[clamp(22px,2.4vw,30px)] font-medium leading-[1.15] tracking-[-0.02em] text-ink">Need more minutes? Top-up packs</h2>
+        <p className="m-0 mt-2 max-w-[70ch] font-sans text-[15.5px] leading-[1.6] text-ink/75">{TOPUP_NOTE}</p>
+        <ul className="m-0 mt-6 grid list-none grid-cols-2 gap-3 p-0 lg:grid-cols-4 lg:gap-4">
+          {PACKS.map(k => (
+            <li key={k.price} className="rounded-[18px] bg-white px-5 py-5 ring-1 ring-inset ring-[#1a1714]/[0.08]">
+              <p className="m-0 font-['Figtree',sans-serif] text-[clamp(26px,3vw,34px)] font-medium leading-none tracking-[-0.02em] text-ink">{usd(k.price)}</p>
+              <p className="m-0 mt-2 font-sans text-[15px] text-ink-2">= {k.minutes.toLocaleString('en-US')} voice minutes</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Compare() {
+  const [first, ...rest] = MATRIX.head;
+  return (
+    <section aria-labelledby="pr-compare-title" className="pt-[clamp(48px,6vw,88px)]">
+      <div data-agent-change="" className="mx-auto max-w-[1312px] rounded-[28px] bg-white p-6 ring-1 ring-inset ring-[#1a1714]/[0.08] sm:p-10">
+        <h2 id="pr-compare-title" className="m-0 font-['Figtree',sans-serif] text-[clamp(22px,2.4vw,30px)] font-medium leading-[1.15] tracking-[-0.02em] text-ink">Compare plans</h2>
+        <p className="m-0 mt-2 font-sans text-[15.5px] leading-[1.6] text-ink/75">The same rows for every plan. {RATE_NOTE}</p>
+        <div className="mt-5 overflow-x-auto">
+          <table className="w-full min-w-[720px] border-collapse text-left font-sans text-[14.5px] text-ink">
+            <caption className="sr-only">Comparison of the Free, Starter, Growth and Business plans</caption>
+            <thead><tr className="border-0 border-b border-solid border-[#1a1714]/[0.12]">
+              <th scope="col" className="py-2 pr-3 font-normal"><span className="sr-only">{first || 'Feature'}</span></th>
+              {rest.map(h => <th key={h} scope="col" className="py-2 pr-3 font-medium">{h}</th>)}
+            </tr></thead>
+            <tbody>
+              {MATRIX.rows.map(([label, ...cells]) => (
+                <tr key={label} className="border-0 border-b border-solid border-[#1a1714]/[0.07]">
+                  <th scope="row" className="py-2.5 pr-3 font-normal text-ink/65">{label}</th>
+                  {cells.map((c, i) => <td key={i} className="py-2.5 pr-3 align-top">{c}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="m-0 mt-4 font-sans text-[13.5px] leading-[1.55] text-ink/65">{COST_NOTE} Cancellation and refunds follow the <a href={TERMS_PATH} className="text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-ink">Terms of Service</a>.</p>
+      </div>
+    </section>
+  );
+}
+
 export default function PricingPage() {
   const reduce = !!useReducedMotion();
   const [yearly, setYearly] = useState(true);
@@ -290,8 +319,13 @@ export default function PricingPage() {
                 <Rise as="h1" reduce={reduce} delay={0.06} id="pr-title" className={'m-0 leading-[1.04] text-white [text-wrap:balance] ' + TITLE}>
                   <span className="block">Know what your customers</span><span className="block">actually think.</span>
                 </Rise>
-                <Rise as="p" reduce={reduce} delay={0.14} className="mx-auto mb-0 mt-5 max-w-[50ch] font-sans text-[17px] leading-[1.55] text-white/70 [text-wrap:balance] sm:mt-6 sm:text-[18px]">
-                  AI voice interviews with your own customers. Video and WhatsApp: Coming soon.
+                <Rise as="p" reduce={reduce} delay={0.14} data-agent-change="" className="mx-auto mb-0 mt-5 max-w-[50ch] font-sans text-[17px] leading-[1.55] text-white/70 [text-wrap:balance] sm:mt-6 sm:text-[18px]">
+                  AI voice interviews with your own customers. MCP included on every plan, even Free.
+                </Rise>
+                <Rise reduce={reduce} delay={0.18} data-agent-change="" className="mx-auto mt-5 flex w-fit max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-[20px] bg-white/[0.08] px-4 py-2.5 font-sans text-[14px] text-white/85 ring-1 ring-inset ring-white/[0.1]">
+                  <span className="font-medium text-[#d1f899]">MCP included on every plan, even Free</span>
+                  <a href={CHATGPT_APP} target="_blank" rel="noopener noreferrer" className="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">ChatGPT app</a>
+                  <a href={MCP_DOCS_PATH} className="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">MCP setup guide</a>
                 </Rise>
                 <Rise reduce={reduce} delay={0.22} className="mt-12 sm:mt-14">
                   <Billing yearly={yearly} onChange={setYearly} reduce={reduce} />
@@ -307,23 +341,20 @@ export default function PricingPage() {
             </div>
 
             {/* Project-cost calculator (readiness doc addendum). */}
-            <PricingCalculator />
+            <PricingCalculator yearly={yearly} onBilling={setYearly} />
+
+            <TopUps />
+            <Compare />
 
             {/* 3 — Enterprise, as one wide card under the plans (the same white card, so it reads as the next
                 step up): a small label, the question as its heading, the offer, and "Book a Demo" on the right.
                 The student discount sits under the offer as a soft lime pill. No drop shadow, just a hairline. */}
-            <Rise reduce={reduce} delay={0.55} className="mx-auto mt-10 max-w-[1312px] overflow-hidden rounded-[24px] bg-white sm:mt-12 shadow-[0_0_0_1px_rgba(26,23,20,0.07)]">
+            <Rise reduce={reduce} delay={0.55} data-agent-change="" className="mx-auto mt-10 max-w-[1312px] overflow-hidden rounded-[24px] bg-white sm:mt-12 shadow-[0_0_0_1px_rgba(26,23,20,0.07)]">
               <div className="flex flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-center md:justify-between md:gap-12">
                 <div className="max-w-[640px]">
                   <p className={LBL + ' text-ink-3'}>Enterprise</p>
-                  <h3 className="m-0 mt-3 font-['Figtree',sans-serif] text-[22px] font-medium leading-tight tracking-[-0.02em] text-ink sm:text-[24px]">Need more than 950 minutes?</h3>
-                  <p className="m-0 mt-2 font-sans text-[15px] leading-[1.55] text-ink-2 sm:text-[16px]">Our Enterprise plans offer custom minute pools, SSO, API integration, and dedicated support.</p>
-                  <p className="m-0 mt-4 inline-flex items-center gap-2 rounded-full bg-[#f4fde6] py-1 pl-1 pr-3.5 font-sans text-[13.5px] leading-snug text-ink-2 ring-1 ring-inset ring-[#a0d05f]/35">
-                    <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-white text-[#5f8f22]">
-                      <GraduationCap className="size-[14px]" strokeWidth={1.5} />
-                    </span>
-                    Students get 50% off — verify your status to claim the discount.
-                  </p>
+                  <h3 className="m-0 mt-3 font-['Figtree',sans-serif] text-[22px] font-medium leading-tight tracking-[-0.02em] text-ink sm:text-[24px]">Need higher committed volumes or enterprise requirements?</h3>
+                  <p className="m-0 mt-2 font-sans text-[15px] leading-[1.55] text-ink-2 sm:text-[16px]">Our Enterprise plans offer custom minute pools, SSO, API integration, and dedicated support. Lower rates reflect annual volume commitments, not company size. You can already add minutes yourself with top-up packs on any paid plan.</p>
                 </div>
                 <a href={DEMO} target="_blank" rel="noopener noreferrer"
                   className={'group inline-flex h-12 shrink-0 items-center gap-3 self-start rounded-full bg-[#1a1714] py-1.5 pl-5 pr-1.5 font-sans text-[15px] font-medium text-white no-underline transition-[background-color,transform] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[#2a2622] active:scale-[0.98] md:self-center ' + FOCUS}>

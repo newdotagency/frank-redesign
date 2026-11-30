@@ -4,8 +4,9 @@ import FactsStatic from '../layouts/FactsStatic.astro';
 import Page from '../v2104/McpPage.jsx';
 import { MCP_FACTS } from '../lib/facts.js';
 import { MCP_LD } from '../lib/jsonld.js';
+import { MCP_FAQS } from '../lib/faqs.js';
 ---
 <Base title="Frank MCP | Run Customer Interviews in ChatGPT, Claude and Grok" description="Connect Frank AI Researcher to ChatGPT, Claude, Grok and Muse to create studies, run voice interviews and read transcripts from your AI chat. Included on every plan, including Free." jsonld={[MCP_LD]}>
   <div id="root"><Page client:only="react" /></div>
-  <FactsStatic blocks={MCP_FACTS} />
+  <FactsStatic blocks={[...MCP_FACTS, { h: 'Frequently asked questions about Frank MCP', faq: MCP_FAQS }]} />
 </Base>

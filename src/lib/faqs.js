@@ -1,0 +1,42 @@
+// FAQ questions and answers for the home and MCP pages, in one place so the page (React) and its server-rendered HTML
+// (FactsStatic.astro) say the same. The pricing page's questions are in pricing.js.
+export const HOME_FAQS = [
+  { q: 'What is Frank?',
+    a: ['Frank is an agentic AI customer interviewer for SaaS and e-commerce teams. It designs an interview study from a single goal, runs voice and video interviews with your customers on your website or by link, asks follow-up questions in real time, and turns the results into themes, quotes and action items.',
+      'Founders use it for churn, discovery, onboarding, pricing, feature feedback, abandoned-cart and post-purchase research without scheduling calls.'] },
+  { q: 'Will my customers think less of me for sending an AI interviewer?',
+    a: ['Most customers read it the opposite way: a company that asks for their opinion and actually follows up is a company that listens. Frank always introduces himself as an AI, interviews are short and optional, and the widget carries your branding and tone.',
+      'Many people share more openly with Frank than on a call, because there’s no scheduling, no awkward silence and no one to impress. Try a live interview yourself and judge the experience as your customer would.'] },
+  { q: 'Can AI really ask good follow-up questions and understand nuance?',
+    a: ['Yes. Frank listens for what a customer means, not just the words they use. If someone sarcastically says “Sure, setup was super easy,” Frank picks up the tone and asks what got in the way.',
+      'Every answer gets a follow-up chosen on the fly, and a second AI agent supervises each conversation to keep questions relevant and on goal.'] },
+  { q: 'How is Frank different from a survey or feedback form?',
+    a: ['A survey collects answers; Frank finds the reason behind them. Forms stop at “I cancelled because of price,” while Frank asks what price would have worked, compared to what, and what almost made them stay.',
+      'You still get structured, quantified data, because Frank converts open conversations into numbers you can chart.'] },
+  { q: 'Does Frank replace talking to customers myself?',
+    a: ['No. Frank gives you an always-on baseline, so you know what hundreds of customers think before you get on a call. Use it to spot patterns, then spend your own time on the conversations that matter most.',
+      'Every insight links to the full transcript and the exact quote, so you can always check the source.'] },
+  { q: 'How long does setup take? Do I need a developer?',
+    a: ['Most teams go live in minutes, with no developer. Describe what you want to learn, review the study Frank drafts, then share a link or paste one embed snippet into your site, including Shopify storefronts.',
+      'The interview can appear inline, as a pop-up or as a floating bubble, styled to your brand.'] },
+  { mark: true, q: 'Can I run Frank from ChatGPT, Claude, Grok or Muse?',
+    a: ['Yes. Frank works with ChatGPT, Claude, Grok and Muse, plus other MCP clients that support remote servers with OAuth.',
+      'You can say “Set up a churn interview for users who cancelled this month” to your assistant, and Frank builds the study, launches it and reports the findings back there.'] },
+  { q: 'How do I know the insights are accurate?',
+    a: ['Every theme Frank reports traces back to the verbatim quotes and the specific interviews behind it. You can click from a top-line finding to the exact moment a customer said it, read full transcripts, and see quality scores on answers. Nothing is a black box.'] },
+  { q: 'Is my customer data secure?',
+    a: ['Frank is SOC 2 compliant and GDPR-compliant. You control who can see each study and share only private links.'] },
+  { q: 'Who is Frank for, and what if I don’t have customers yet?',
+    a: ['Frank is built for AI-native SaaS founders and Shopify store owners who need customer insight without a research team. It ships with 11 templates for situations like churn, discovery, abandoned cart, post-purchase and feature releases, and interviews in 50+ interview languages with transcripts translated into yours.',
+      'No customers yet? Recruit interviewees from Frank’s managed panel to test an idea with your target market.'] },
+];
+
+export const MCP_FAQS = [
+  { q: 'What is the Frank MCP server?', a: ['Frank’s MCP server connects your Frank account to MCP clients that support remote servers with OAuth, including ChatGPT, Claude, Grok and Muse. This lets your AI assistant work with your Frank research, interviews, and transcripts, and, with the right permissions, create and manage research too.'] },
+  { q: 'What can I do with Frank through MCP?', a: ['You can use your AI assistant to work across the research lifecycle. Create research projects, access studies and interviews, read transcripts, explore customer responses, and analyze what people said.'] },
+  { q: 'Do I need to use a separate Frank workflow?', a: ['No. That’s the point. Once Frank is connected, you can work with your customer research from the AI environment you already use. You don’t need to copy transcripts into another tool or switch between platforms every time you have a question.'] },
+  { q: 'Can my AI create research with Frank?', a: ['Yes. With the appropriate permissions, your AI can create a research project in Frank. New research is created as a draft, so it isn’t published to participants without separate approval.'] },
+  { q: 'Can I analyze existing interviews?', a: ['Yes. Your connected AI can access your Frank research and interview transcripts, allowing you to ask questions, investigate themes, compare responses, and dig into what customers actually said.'] },
+  { q: 'Does connecting Frank give the AI access to everything in my account?', a: ['No. Access is permission-based. The connection only gets the permissions you approve, and actions that can change your account are separated from read-only access.'] },
+  { q: 'How do I connect Frank?', a: ['Connect Frank from your compatible AI client using the Frank MCP server. You’ll authenticate in your browser and approve the permissions once. After that, your AI can work with Frank according to the access you’ve granted.'] },
+];

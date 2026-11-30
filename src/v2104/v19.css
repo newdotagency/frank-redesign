@@ -144,3 +144,12 @@ html,body{background:#ffffff}
 .brand-marquee-track { animation: brand-slide 28s linear infinite; }
 @keyframes brand-slide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .brand-marquee { overflow-x: auto; } .brand-marquee-track { animation: none; } }
+
+/* "Trusted by" logos (TrustStrip): still, in one row, from 768px; the marquee runs only below that. */
+@media (min-width: 768px) {
+  .lg-strip { -webkit-mask-image: none; mask-image: none; }
+  .lg-track { animation: none !important; width: 100%; }
+  .lg-list { flex-wrap: wrap; justify-content: space-between; width: 100%; }
+  .lg-copy { display: none; }
+  .lg-slot { width: 140px; }
+}

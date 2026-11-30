@@ -33,7 +33,7 @@ import { AgenticWorkflowF } from './AgenticWorkflow';
 import Features from './Features';
 import Testimonials from './Testimonials';
 import Objection, { OBJECTIONS } from './Objection';
-import CustomerVoices from './CustomerVoices';
+// import CustomerVoices from './CustomerVoices'; // hidden for now
 import MidCTA from './MidCTA';
 import FAQ from './FAQ';
 import ClosingCTA from './ClosingCTA';
@@ -260,6 +260,9 @@ export default function AppV2111() {
           <TrustStrip />
           <WhatIsFrank titleStyle="v19" eyebrow="What is Frank" description={FRANK_ABOUT} entrance />
           <HowItWorks />
+          {/* "For AI assistants", straight after How Frank works (V21.04: the agentic workflow, layout F only — two columns without the video: the story on the left,
+              the setup panel on the right. Layouts A, D and E are still exported from AgenticWorkflow.jsx, off the page). */}
+          <AgenticWorkflowF docsHref="/docs" />
           <CustomerStory />
           <InterviewExample />
           <WidgetSection />
@@ -269,11 +272,8 @@ export default function AppV2111() {
           <Testimonials />
           {/* V21.04: two objections, each its own section, straight after Testimonials. */}
           {OBJECTIONS.map(o => <Objection key={o.id} o={o} />)}
-          <CustomerVoices />
+          {/* "What customers are saying": hidden until there is content. Put <CustomerVoices /> back here. */}
           <MidCTA />
-          {/* V21.04: the agentic workflow, layout F only — two columns without the video: the story on the left,
-              the setup panel on the right. Layouts A, D and E are still exported from AgenticWorkflow.jsx, off the page. */}
-          <AgenticWorkflowF docsHref="/docs" />
           <Features />
           <FAQ />
           <ClosingCTA />

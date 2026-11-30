@@ -17,10 +17,11 @@ import Glasses from '../v3/Glasses';
 import { cornerGlowGrain } from '../components/grain';
 import { TITLE, Eyebrow, SUBTITLE_SIZE } from './titles';
 import { ScrubText, ScrubTitle, useProgress } from './reveal';
-// Assistant logos from LobeHub Icons (MIT; the marks belong to their owners). Grok and Muse have
-// no published mark here yet, so they get a quiet initial until their own logos are added.
+// Assistant logos from LobeHub Icons (MIT; the marks belong to their owners). 
 import claudeLogo from './logos/claude.svg';
 import openaiLogo from './logos/openai.svg';
+import grokLogo from './logos/grok.svg';
+import museLogo from './logos/muse.svg';
 
 // url: what the browser's address bar shows (only where the web address is certain).
 // connect / use: the two rows shown when it's picked. Grounded in hifrank.ai/mcp: Frank connects
@@ -33,10 +34,10 @@ const ASSISTANTS = [
   { name: 'ChatGPT', logo: openaiLogo, url: 'chatgpt.com',
     connect: 'Connect Frank’s MCP server and approve access once.',
     use: 'Ask what customers said about pricing and get answers with their quotes.' },
-  { name: 'Grok',
+  { name: 'Grok', logo: grokLogo,
     connect: 'Connect Frank’s MCP server and sign in once.',
     use: 'Check what users asked for before you build the next feature.' },
-  { name: 'Muse',
+  { name: 'Muse', logo: museLogo,
     connect: 'Connect Frank’s MCP server and sign in once.',
     use: 'Ask quick questions about your customers between meetings.' },
   { name: 'Other MCP clients', short: 'other MCP clients', reply: 'your assistant', url: 'your AI assistant', any: true,
@@ -599,7 +600,7 @@ const CLIENTS = [
     'Run `codex mcp add frank --url https://api.hifrank.ai/mcp`. It opens the browser sign-in right away, so there’s no separate authenticate step.',
     'Sign in to Frank in your browser and approve access.',
     MCP_CHECK] },
-  { name: 'Grok Bot', verified: true, steps: [
+  { name: 'Grok Bot', logo: grokLogo, verified: true, steps: [
     'Add the Frank connector in Grok Bot and sign in to Frank in your browser. Grok Bot is a verified client and has been submitted to the Grok marketplace.',
     MCP_CHECK] },
   { name: 'ChatGPT', logo: openaiLogo, verified: false, steps: [
@@ -609,13 +610,35 @@ const CLIENTS = [
   { name: 'Other clients', any: true,
     text: 'Cursor and Gemini CLI aren’t supported yet. Verified working clients today are Claude, Claude Code, Codex and Grok Bot.' },
 ];
+// The MCP page's list: the same clients plus Muse (steps unconfirmed, like ChatGPT's).
+export const CLIENTS_MCP = (() => {
+  const i = CLIENTS.findIndex(c => c.name === 'Grok Bot') + 1;
+  const muse = { name: 'Muse', logo: museLogo, verified: false, steps: [
+    'Add Frank’s MCP server `https://api.hifrank.ai/mcp` as a connector in Muse.',
+    'Sign in to Frank in your browser and approve access.',
+    MCP_CHECK] };
+  return [...CLIENTS.slice(0, i), muse, ...CLIENTS.slice(i)];
+})();
+// Colours for the card: dark (the home page's green card) and light (the same layout, inverted, on the MCP page).
+const TONE = {
+  dark: { focus: 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70',
+    code: 'bg-white/[0.08] text-white/90', btn: 'bg-white/[0.08] text-white/75 hover:bg-white/[0.14]', ok: 'bg-[#d1f899] text-[#0f2e27]',
+    label: 'text-white/50', pill: 'bg-white/[0.05] ring-white/[0.1] hover:bg-white/[0.08] hover:ring-white/[0.16]', url: 'text-[#d1f899]', plug: 'text-white/45',
+    circle: 'bg-white/[0.08] text-white/75 group-hover:bg-white/[0.14] group-hover:text-white', mute: 'text-white/60', num: 'bg-white/[0.08] text-white/70',
+    soft: 'text-white/55', body: 'text-white/80', fg: 'text-white', hair: 'border-white/[0.08]', panel: 'bg-white/[0.04] ring-white/[0.08]' },
+  light: { focus: 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f2e27]',
+    code: 'bg-[#0f2e27]/[0.07] text-ink', btn: 'bg-[#0f2e27]/[0.07] text-ink/75 hover:bg-[#0f2e27]/[0.12]', ok: 'bg-[#0f2e27] text-[#d1f899]',
+    label: 'text-ink/55', pill: 'bg-white ring-[#0f2e27]/[0.12] hover:ring-[#0f2e27]/[0.25]', url: 'text-[#0f2e27]', plug: 'text-ink/45',
+    circle: 'bg-[#0f2e27]/[0.07] text-ink/75 group-hover:bg-[#0f2e27]/[0.12] group-hover:text-ink', mute: 'text-ink/65', num: 'bg-[#0f2e27]/[0.07] text-ink/70',
+    soft: 'text-ink/55', body: 'text-ink/80', fg: 'text-ink', hair: 'border-[#0f2e27]/[0.1]', panel: 'bg-white ring-[#0f2e27]/[0.08]' },
+};
 // React 18 sets unknown attributes as strings: '' turns inert on (hidden panels can't be tabbed into).
 const INERT = '';
 const FOCUS_W = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70';
 // `code` in a step becomes a mono chip.
-function Inline({ text }) {
+function Inline({ text, light }) {
   return text.split(/(`[^`]+`)/).map((part, i) => part.startsWith('`') && part.endsWith('`')
-    ? <code key={i} className="rounded-[6px] bg-white/[0.08] px-1.5 py-px font-gmono text-[0.86em] text-white/90 [overflow-wrap:anywhere] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">{part.slice(1, -1)}</code>
+    ? <code key={i} className={'rounded-[6px] px-1.5 py-px font-gmono text-[0.86em] ' + TONE[light ? 'light' : 'dark'].code + ' [overflow-wrap:anywhere] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]'}>{part.slice(1, -1)}</code>
     : <Fragment key={i}>{part}</Fragment>);
 }
 // Clipboard API first; when it's missing or refused (e.g. inside a sandboxed iframe), fall back to a hidden textarea.
@@ -631,7 +654,8 @@ function copyText(text) {
   if (!navigator.clipboard?.writeText) return copyFallback(text);
   return navigator.clipboard.writeText(text).catch(() => copyFallback(text));
 }
-function CopyButton({ text, what }) {
+function CopyButton({ text, what, light }) {
+  const T = TONE[light ? 'light' : 'dark'];
   const [done, setDone] = useState(false);
   const timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -641,7 +665,7 @@ function CopyButton({ text, what }) {
   return (
     <button type="button" onClick={copy} aria-label={done ? 'Copied' : 'Copy ' + what}
       className={'inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border-0 px-2.5 font-sans text-[12px] transition-[background-color,color,transform] duration-200 ease-out active:scale-[0.96] '
-        + (done ? 'bg-[#d1f899] text-[#0f2e27]' : 'bg-white/[0.08] text-white/75 hover:bg-white/[0.14]') + ' ' + FOCUS_W}>
+        + (done ? T.ok : T.btn) + ' ' + T.focus}>
       {done ? <Check aria-hidden="true" className="size-3.5" strokeWidth={2.25} /> : <Copy aria-hidden="true" className="size-3.5" strokeWidth={1.75} />}
       <span aria-hidden="true">{done ? 'Copied' : 'Copy'}</span>
     </button>
@@ -649,7 +673,8 @@ function CopyButton({ text, what }) {
 }
 // The server URL: a small label, then one pill (a plug icon, the URL in lime, a round copy icon). The whole
 // pill is the copy button; copied, the icon turns into a lime check for a moment. The URL is never cut off.
-function ServerUrl({ idp = 'mcp', center = false }) {
+function ServerUrl({ idp = 'mcp', center = false, light }) {
+  const T = TONE[light ? 'light' : 'dark'];
   const [done, setDone] = useState(false);
   const timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -658,13 +683,13 @@ function ServerUrl({ idp = 'mcp', center = false }) {
   }).catch(() => {});
   return (
     <div className={center ? 'flex flex-col items-center' : undefined}>
-      <p id={idp + '-url-label'} className={'m-0 mb-2 font-sans' + (center ? ' text-center' : '') + ' text-[12px] font-light uppercase tracking-[0.08em] text-white/50'}>Server URL</p>
+      <p id={idp + '-url-label'} className={'m-0 mb-2 font-sans' + (center ? ' text-center' : '') + ' text-[12px] font-light uppercase tracking-[0.08em] ' + T.label}>Server URL</p>
       <button type="button" onClick={copy} aria-describedby={idp + '-url-label'} aria-label={done ? 'Server URL copied' : 'Copy server URL ' + MCP_URL}
-        className={'group inline-flex h-11 max-w-full cursor-pointer items-center gap-2.5 rounded-full border-0 bg-white/[0.05] pl-3.5 pr-1.5 text-left ring-1 ring-inset ring-white/[0.1] transition-[background-color,box-shadow,transform] duration-200 ease-out hover:bg-white/[0.08] hover:ring-white/[0.16] active:scale-[0.98] sm:gap-3 sm:pl-4 ' + FOCUS_W}>
-        <Plug aria-hidden="true" className="hidden size-4 shrink-0 text-white/45 sm:block" strokeWidth={1.75} />
-        <code className="whitespace-nowrap font-gmono text-[13px] text-[#d1f899] sm:text-[14px]">{MCP_URL}</code>
+        className={'group inline-flex h-11 max-w-full cursor-pointer items-center gap-2.5 rounded-full border-0 pl-3.5 pr-1.5 text-left ring-1 ring-inset transition-[background-color,box-shadow,transform] duration-200 ease-out active:scale-[0.98] sm:gap-3 sm:pl-4 ' + T.pill + ' ' + T.focus}>
+        <Plug aria-hidden="true" className={'hidden size-4 shrink-0 sm:block ' + T.plug} strokeWidth={1.75} />
+        <code className={'whitespace-nowrap font-gmono text-[13px] sm:text-[14px] ' + T.url}>{MCP_URL}</code>
         <span aria-hidden="true" className={'relative grid size-8 shrink-0 place-items-center rounded-full transition-colors duration-200 '
-          + (done ? 'bg-[#d1f899] text-[#0f2e27]' : 'bg-white/[0.08] text-white/75 group-hover:bg-white/[0.14] group-hover:text-white')}>
+          + (done ? T.ok : T.circle)}>
           <Copy className={'absolute size-3.5 transition-[opacity,transform] duration-200 ease-out ' + (done ? 'scale-50 opacity-0' : 'scale-100 opacity-100')} strokeWidth={1.75} />
           <Check className={'absolute size-3.5 transition-[opacity,transform] duration-200 ease-out ' + (done ? 'scale-100 opacity-100' : 'scale-50 opacity-0')} strokeWidth={2.5} />
         </span>
@@ -673,14 +698,15 @@ function ServerUrl({ idp = 'mcp', center = false }) {
     </div>
   );
 }
-function McpSteps({ c }) {
-  if (c.any) return <p className="m-0 text-[14px] leading-[1.55] text-white/60">{c.text}</p>;
+function McpSteps({ c, light }) {
+  const T = TONE[light ? 'light' : 'dark'];
+  if (c.any) return <p className={'m-0 text-[14px] leading-[1.55] ' + T.mute}>{c.text}</p>;
   return (
     <ol className="m-0 grid list-none gap-2.5 p-0">
       {c.steps.map((st, i) => (
-        <li key={i} className="grid grid-cols-[22px_minmax(0,1fr)] gap-3 text-[14px] leading-[1.55] text-white/60">
-          <span aria-hidden="true" className="mt-px grid size-[22px] place-items-center rounded-full bg-white/[0.08] font-gmono text-[11px] tabular-nums text-white/70">{i + 1}</span>
-          <span><Inline text={st} /></span>
+        <li key={i} className={'grid grid-cols-[22px_minmax(0,1fr)] gap-3 text-[14px] leading-[1.55] ' + T.mute}>
+          <span aria-hidden="true" className={'mt-px grid size-[22px] place-items-center rounded-full font-gmono text-[11px] tabular-nums ' + T.num}>{i + 1}</span>
+          <span><Inline text={st} light={light} /></span>
         </li>
       ))}
     </ol>
@@ -876,7 +902,10 @@ export function AgenticWorkflowE({ docsHref }) {
 // Left, centred in the card's height: the label, title and subtitle, the server URL pill and the full guide.
 // Right: one quiet panel holding the round logos, the pick's name and steps, and (under a hairline) the
 // prompt to paste. Below 1024px the columns stack, the panel last.
-export function AgenticWorkflowF({ docsHref }) {
+// light: the same card inverted (cream, dark green text), for the MCP page, with its own words, the client list
+// with Muse and a guide link given as a path (guideHref).
+export function AgenticWorkflowF({ docsHref, light = false, eyebrow = 'For AI assistants', lines = ['Add Frank', 'to your AI'], subtitle, clients = CLIENTS, guideHref }) {
+  const T = TONE[light ? 'light' : 'dark'];
   const reduce = !!useReducedMotion();
   const [pick, setPick] = useState(0);
   const refs = useRef([]);
@@ -893,74 +922,77 @@ export function AgenticWorkflowF({ docsHref }) {
     const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
     if (!d) return;
     e.preventDefault();
-    const n = (pick + d + CLIENTS.length) % CLIENTS.length;
+    const n = (pick + d + clients.length) % clients.length;
     setPick(n); refs.current[n]?.focus();
   };
   return (
-    <section aria-labelledby="ag6-title" className="relative px-4 pb-[clamp(128px,15vw,232px)] md:px-10">
-      <motion.div ref={card} style={cardIn} data-dark-card className="relative grid min-h-[calc(100svh-32px)] items-center overflow-hidden rounded-[32px] bg-[#0f2e27] [--r:32px] md:[--r:44px] px-5 py-14 sm:px-10 sm:py-16 md:min-h-[calc(100svh-80px)] md:rounded-[44px] lg:px-[clamp(48px,6vw,96px)] lg:py-[clamp(56px,5vw,80px)]">
+    <section aria-labelledby="ag6-title" className={'relative px-4 md:px-10 ' + (light ? '' : 'pb-[clamp(128px,15vw,232px)]')}>
+      <motion.div ref={card} style={cardIn} {...(light ? {} : { 'data-dark-card': '' })} className={'relative grid items-center overflow-hidden rounded-[32px] [--r:32px] md:[--r:44px] px-5 py-14 sm:px-10 sm:py-16 md:rounded-[44px] lg:px-[clamp(48px,6vw,96px)] lg:py-[clamp(56px,5vw,80px)] '
+          + (light ? 'bg-[#fffdf3] ring-1 ring-inset ring-[#1a1714]/[0.08]' : 'min-h-[calc(100svh-32px)] bg-[#0f2e27] md:min-h-[calc(100svh-80px)]')}>
         <div className="relative mx-auto grid w-full min-w-0 max-w-[1200px] grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-[clamp(48px,6vw,96px)]">
           {/* Left: the story, the server URL and the full guide. */}
           <div className="min-w-0">
-            <ScrubText reduce={reduce}><Eyebrow line={false} align="start" className="mb-5 !text-white/85 sm:mb-6">For AI assistants</Eyebrow></ScrubText>
-            <ScrubTitle reduce={reduce} id="ag6-title" className={'m-0 leading-[1.04] text-white [text-wrap:balance] ' + TITLE}
-              lines={['Add Frank', 'to your AI']} />
-            <ScrubText as="p" reduce={reduce} lag={0.15} className={'mb-0 max-w-[42ch] mt-6 text-white/60 ' + SUBTITLE_SIZE}>
-              Connect once, then design, launch and analyze AI-moderated voice interviews from your assistant. MCP is included on every plan, including Free.
+            <ScrubText reduce={reduce}><Eyebrow line={false} align="start" className={'mb-5 sm:mb-6 ' + (light ? '' : '!text-white/85')}>{eyebrow}</Eyebrow></ScrubText>
+            <ScrubTitle reduce={reduce} id="ag6-title" className={'m-0 leading-[1.04] [text-wrap:balance] ' + (light ? 'text-ink ' : 'text-white ') + TITLE}
+              lines={lines} />
+            <ScrubText as="p" reduce={reduce} lag={0.15} className={'mb-0 max-w-[42ch] mt-6 ' + (light ? 'text-ink/60 ' : 'text-white/60 ') + SUBTITLE_SIZE}>
+              {subtitle || 'Connect once, then design, launch and analyze AI-moderated voice interviews from your assistant. MCP is included on every plan, including Free.'}
             </ScrubText>
             <ScrubText reduce={reduce} lag={0.2} className="mt-8 sm:mt-10">
-              <ServerUrl idp="mcp6" />
-              <a href={docsHref ? [docsHref, 'frank-mcp-connector'].join('#/') : undefined}
-                className={'group mt-7 inline-flex items-center gap-1.5 rounded-full text-[14px] text-white no-underline ' + FOCUS_W}>
-                <span className="underline decoration-[#d1f899]/60 decoration-1 underline-offset-[5px] transition-colors duration-200 group-hover:decoration-[#d1f899]">Full setup guide</span>
+              <ServerUrl idp="mcp6" light={light} />
+              {<a href={guideHref || (docsHref ? [docsHref, 'frank-mcp-connector'].join('#/') : undefined)}
+                className={'group mt-7 inline-flex items-center gap-1.5 rounded-full text-[14px] no-underline ' + T.fg + ' ' + T.focus}>
+                <span className={'underline decoration-1 underline-offset-[5px] transition-colors duration-200 ' + (light ? 'decoration-[#0f2e27]/40 group-hover:decoration-[#0f2e27]' : 'decoration-[#d1f899]/60 group-hover:decoration-[#d1f899]')}>Full setup guide</span>
                 <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" strokeWidth={1.75} />
-              </a>
+              </a>}
             </ScrubText>
           </div>
 
           {/* Right: the picker, the pick's steps and the prompt, in one quiet panel. */}
           <ScrubText reduce={reduce} lag={0.25} className="min-w-0">
-            <div className="rounded-[24px] bg-white/[0.04] p-5 ring-1 ring-inset ring-white/[0.08] sm:rounded-[28px] sm:p-8">
-              <p className="m-0 mb-4 font-sans text-[12px] font-light uppercase tracking-[0.08em] text-white/50">Pick your assistant</p>
+            <div className={'rounded-[24px] p-5 ring-1 ring-inset sm:rounded-[28px] sm:p-8 ' + T.panel}>
+              <p className={'m-0 mb-4 font-sans text-[12px] font-light uppercase tracking-[0.08em] ' + T.label}>Pick your assistant</p>
               <div role="tablist" aria-label="Your AI assistant" onKeyDown={onKey} className="flex flex-wrap items-center gap-2 sm:gap-3">
-                {CLIENTS.map((x, k) => {
+                {clients.map((x, k) => {
                   const on = k === pick;
                   return (
                     <button key={x.name} ref={el => { refs.current[k] = el; }} type="button" role="tab" id={'mcp6-tab-' + k} aria-selected={on} aria-controls={'mcp6-panel-' + k} aria-label={x.name} tabIndex={on ? 0 : -1}
                       onClick={() => setPick(k)}
-                      className={'relative grid size-9 cursor-pointer place-items-center rounded-full border-0 transition-[opacity,box-shadow,transform] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/70 sm:size-11 '
-                        + (x.any ? 'bg-transparent text-white [outline:1px_dashed_rgba(255,255,255,0.5)] [outline-offset:-1px] ' : 'bg-white ')
-                        + (on ? 'opacity-100 shadow-[0_0_0_2px_#13332c,0_0_0_4px_#d1f899]' : 'opacity-40 hover:opacity-75')}>
+                      className={'relative grid size-9 cursor-pointer place-items-center rounded-full border-0 transition-[opacity,box-shadow,transform] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:size-11 '
+                        + (light ? 'focus-visible:outline-[#0f2e27] ' : 'focus-visible:outline-white/70 ')
+                        + (x.any ? (light ? 'bg-transparent text-ink [outline:1px_dashed_rgba(26,23,20,0.4)] [outline-offset:-1px] ' : 'bg-transparent text-white [outline:1px_dashed_rgba(255,255,255,0.5)] [outline-offset:-1px] ')
+                          : (light ? 'bg-white ring-1 ring-inset ring-[#1a1714]/[0.1] ' : 'bg-white '))
+                        + (on ? (light ? 'opacity-100 shadow-[0_0_0_2px_#fffdf3,0_0_0_4px_#0f2e27]' : 'opacity-100 shadow-[0_0_0_2px_#13332c,0_0_0_4px_#d1f899]') : 'opacity-40 hover:opacity-75')}>
                       {x.any ? <span aria-hidden="true" className="text-[18px] leading-none">+</span>
                         : x.logo ? <img src={x.logo} alt="" className="size-5" />
                         : <span aria-hidden="true" className="text-[14px] font-semibold text-ink-2">{x.name[0]}</span>}
-                      {x.cli && <span aria-hidden="true" className="absolute -bottom-1 -right-1 grid h-[18px] place-items-center rounded-full bg-[#0f2e27] px-1 font-gmono text-[9px] leading-none text-white ring-1 ring-white/30">&gt;_</span>}
+                      {x.cli && <span aria-hidden="true" className={'absolute -bottom-1 -right-1 grid h-[18px] place-items-center rounded-full px-1 font-gmono text-[9px] leading-none ring-1 ' + (light ? 'bg-white text-ink ring-[#1a1714]/25' : 'bg-[#0f2e27] text-white ring-white/30')}>&gt;_</span>}
                     </button>
                   );
                 })}
               </div>
               {/* All panels share one cell so the panel keeps its height when the pick changes. */}
               <div className="mt-8 grid [&>*]:[grid-area:1/1] sm:mt-10">
-                {CLIENTS.map((x, k) => (
+                {clients.map((x, k) => (
                   <div key={x.name} role="tabpanel" id={'mcp6-panel-' + k} aria-labelledby={'mcp6-tab-' + k} aria-hidden={k !== pick} inert={k !== pick ? INERT : undefined}
                     className={'transition-opacity duration-300 ease-out ' + (k === pick ? 'opacity-100' : 'pointer-events-none opacity-0')}>
-                    <p className="m-0 mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] leading-[1.5] text-white">
-                      <span>{x.name}{x.note && <span className="text-white/55"> ({x.note})</span>}</span>
+                    <p className={'m-0 mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] leading-[1.5] ' + T.fg}>
+                      <span>{x.name}{x.note && <span className={T.soft}> ({x.note})</span>}</span>
                       {!x.any && (x.verified
-                        ? <span className="inline-flex h-[22px] items-center gap-1 rounded-full bg-[#d1f899]/[0.14] px-2 text-[12px] text-[#d1f899]"><Check aria-hidden="true" className="size-3" strokeWidth={2.5} />Verified</span>
-                        : <span className="inline-flex h-[22px] items-center rounded-full bg-white/[0.08] px-2 text-[12px] text-white/60">Unconfirmed</span>)}
+                        ? <span className={'inline-flex h-[22px] items-center gap-1 rounded-full px-2 text-[12px] ' + (light ? 'bg-[#d1f899] text-[#0f2e27]' : 'bg-[#d1f899]/[0.14] text-[#d1f899]')}><Check aria-hidden="true" className="size-3" strokeWidth={2.5} />Verified</span>
+                        : <span className={'inline-flex h-[22px] items-center rounded-full px-2 text-[12px] ' + T.num}>Unconfirmed</span>)}
                     </p>
-                    <McpSteps c={x} />
+                    <McpSteps c={x} light={light} />
                   </div>
                 ))}
               </div>
               {/* The prompt to paste, under a hairline. */}
-              <div className="mt-7 border-0 border-t border-solid border-white/[0.08] pt-6">
+              <div className={'mt-7 border-0 border-t border-solid pt-6 ' + T.hair}>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[13px] text-white/55">Copy this prompt for your agent</span>
-                  <CopyButton text={MCP_PROMPT} what="prompt" />
+                  <span className={'text-[13px] ' + T.soft}>Copy this prompt for your agent</span>
+                  <CopyButton text={MCP_PROMPT} what="prompt" light={light} />
                 </div>
-                <p className="m-0 mt-2.5 text-[14px] leading-[1.55] text-white/80">“<Inline text={MCP_PROMPT.replace(MCP_URL, '`' + MCP_URL + '`')} />”</p>
+                <p className={'m-0 mt-2.5 text-[14px] leading-[1.55] ' + T.body}>“<Inline light={light} text={MCP_PROMPT.replace(MCP_URL, '`' + MCP_URL + '`')} />”</p>
               </div>
             </div>
           </ScrubText>

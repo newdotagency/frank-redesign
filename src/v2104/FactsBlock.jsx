@@ -9,7 +9,7 @@ function Linked({ text }) {
     if (m.index > last) out.push(text.slice(last, m.index));
     const u = m[1];
     out.push(u === MCP_URL ? <code key={m.index} className="rounded bg-[#1a1714]/[0.06] px-1.5 py-0.5 font-mono text-[0.92em] text-ink">{u}</code>
-      : <a key={m.index} href={u} className="text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-ink">{u}</a>);
+      : <a key={m.index} href={u.replace(/^https:\/\/www\.hifrank\.ai(?=\/)/, '')} className="text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-ink">{u}</a>);
     last = m.index + u.length;
   }
   if (last < text.length) out.push(text.slice(last));

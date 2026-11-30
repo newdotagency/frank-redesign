@@ -1,8 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import FactsStatic from '../layouts/FactsStatic.astro';
 import Page from '../v2104/AppV2111.jsx';
 import { HOME_LD } from '../lib/jsonld.js';
+import { HOME_FAQS } from '../lib/faqs.js';
 ---
 <Base title="Frank — Ask your customers anything" description="Frank AI Researcher runs short AI voice interviews with your own customers and turns them into transcripts, themes and quotes. Free plan: 60 voice minutes a month, no card required." jsonld={[HOME_LD]}>
   <div id="root"><Page client:only="react" /></div>
+  <FactsStatic blocks={[{ h: 'Frequently asked questions about Frank', faq: HOME_FAQS }]} />
 </Base>

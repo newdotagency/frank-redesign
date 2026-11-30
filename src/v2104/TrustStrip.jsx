@@ -1,7 +1,7 @@
 // TrustStrip (V19) — the social proof under the hero: a two-line title set like the section leads
 // (Geist, 20px, warm grey — as "Set up an interview in seconds."), beside it
 // the security seals (SOC 2, GDPR) in greyscale, in colour on hover; under a hairline, the customer logos slide by
-// slowly (the V11 marquee: pauses on hover or focus, edges fade).
+// still on screens from 768px; below that they slide by slowly (the V11 marquee: pauses on hover or focus, edges fade).
 // Entrance: title, seals, then the logos rise in once, ahead of the next section (reveal.js).
 // Reduced motion: the logos sit still in a wrapped row.
 import { useRef } from 'react';
@@ -13,15 +13,13 @@ import soc2 from './logos/soc2.png';
 import gdpr from './logos/gdpr.png';
 import ducati from '../v9/logos/ducati.webp';
 import bosch from '../v9/logos/bosch.webp';
-import haier from '../v9/logos/haier.webp';
-import philips from '../v9/logos/philips.webp';
-import audi from '../v9/logos/audi.webp';
 import pandg from '../v9/logos/pandg.webp';
 
+// The customer logos, in this order: 10Web, Ducati, Easy Dmark, Sololearn, Merach, Narwal, Bosch, P&G.
+// Easy Dmark, Sololearn and Merach have no logo file in the project yet: add them here (a src and an alt) at their place.
 const LOGOS = [
-  { src: tenweb, alt: '10Web' }, { src: narwal, alt: 'Narwal' },
-  { src: ducati, alt: 'Ducati' }, { src: bosch, alt: 'Bosch' }, { src: haier, alt: 'Haier' },
-  { src: philips, alt: 'Philips' }, { src: audi, alt: 'Audi' }, { src: pandg, alt: 'P&G' },
+  { src: tenweb, alt: '10Web' }, { src: ducati, alt: 'Ducati' },
+  { src: narwal, alt: 'Narwal' }, { src: bosch, alt: 'Bosch' }, { src: pandg, alt: 'P&G' },
 ];
 const SEALS = [{ src: soc2, name: 'SOC 2' }, { src: gdpr, name: 'GDPR' }];
 

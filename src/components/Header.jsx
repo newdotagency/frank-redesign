@@ -7,7 +7,9 @@ import { enter, spring } from '../lib/motion';
 import { MENUS, MegaPanel } from './MegaMenu';
 
 const NAV = {
-  announce: { pill: 'NEW', text: 'Frank now works inside your AI. Run research and uncover insights without leaving the chat.', cta: 'Learn more', href: 'https://www.hifrank.ai/mcp' },
+  // The top banner (styling kept: .ann in the CSS and the markup below) is off; set this to show it again, e.g.
+  // { pill: 'NEW', text: 'Frank now works inside your AI. ...', cta: 'Learn more', href: 'https://www.hifrank.ai/mcp' }
+  announce: null,
   links: [
     { label: 'Platform', href: '#' }, { label: 'Solutions', href: '#' },
     { label: 'Resources', href: '#' }, { label: 'Pricing', href: 'https://www.hifrank.ai/pricing' },
@@ -120,7 +122,7 @@ export default function Header({ fixed = false, mode = 'auto', mega = false, ada
       <a className="skip" href="#main">Skip to content</a>
 
       <AnimatePresence>
-      {annOpen && mode !== 'bare' && !(adaptive && solid) && (
+      {NAV.announce && annOpen && mode !== 'bare' && !(adaptive && solid) && (
         <motion.div key="ann" className="ann" role="region" aria-label="Announcement"
           variants={enter} initial="hidden" animate="show" custom={0}
           style={adaptive ? { overflow: 'hidden' } : undefined}

@@ -24,13 +24,14 @@ import { TITLE, SUBTITLE, Eyebrow } from './titles';
 import { ScrubText, ScrubTitle } from './reveal';
 import Footer from './Footer';
 import FAQ from './FAQ';
-import FactsBlock from './FactsBlock';
-import { MCP_FACTS } from '../lib/facts';
+import { AgenticWorkflowF, CLIENTS_MCP } from './AgenticWorkflow';
 import HowItWorks from './HowItWorks';
 import { DefineScene, EngageScene, QueryScene } from './McpScenes';
 import claudeLogo from './logos/claude.svg';
 import openaiLogo from './logos/openai.svg';
 import mcpLogo from './logos/mcp.svg';
+import grokLogo from './logos/grok.svg';
+import museLogo from './logos/muse.svg';
 
 const SIGNUP = 'https://app.hifrank.ai/signup';
 const EASE = [0.23, 1, 0.32, 1];
@@ -52,8 +53,8 @@ function Rise({ as = 'div', delay = 0, reduce, className, children, ...rest }) {
 // A pill with its arrow in a soft circle of the pill's own colour, in the AI voice page's style (CLAUDE.md, "buttons
 // on dark green"). tone: 'lime' (on dark), 'ink' (on light).
 function Pill({ href, tone, children }) {
-  const look = { lime: 'bg-[#d1f899] text-ink hover:bg-[#c4ef84] focus-visible:outline-[#d1f899]', ink: 'bg-[#1a1714] text-white hover:bg-[#2a2622] focus-visible:outline-ink' }[tone];
-  const circle = { lime: 'bg-[#1a1714]/[0.07]', ink: 'bg-white/[0.12]' }[tone];
+  const look = { lime: 'bg-[#d1f899] text-ink hover:bg-[#c4ef84] focus-visible:outline-[#d1f899]', ink: 'bg-[#1a1714] text-white hover:bg-[#2a2622] focus-visible:outline-ink', ghost: 'bg-transparent text-white ring-1 ring-inset ring-white/35 hover:bg-white/10 focus-visible:outline-white' }[tone];
+  const circle = { lime: 'bg-[#1a1714]/[0.07]', ink: 'bg-white/[0.12]', ghost: 'bg-white/[0.12]' }[tone];
   return (
     <a href={href}
       className={'group inline-flex h-12 items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 font-sans text-[15.5px] font-medium no-underline transition-[background-color,transform] duration-300 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ' + CURVE + ' ' + look}>
@@ -197,10 +198,6 @@ function AiChat({ reduce }) {
   );
 }
 
-// A letter mark for the clients that have no logo file here (Grok, Muse).
-const LetterLogo = ({ t, color }) => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" className="size-full"><text x="12" y="18.5" textAnchor="middle" fontSize="20" fontWeight="600" fontFamily="Figtree, sans-serif" fill={color}>{t}</text></svg>
-);
 
 // ——— 1b. Hero, concept B: one research base, every AI. Drawn straight on the green panel. Frank's research in the
 // middle (the lime node with the glasses), four AI clients in the corners, each joined to Frank by a line.
@@ -223,9 +220,9 @@ const HUB = [
     reply: { lines: [['The price went up for small teams', '12'], ['Reporting moved into their CRM', '8']] } },
   { name: 'ChatGPT', logo: <img src={openaiLogo} alt="" className="size-full invert" />, at: [380, 0], ask: 'Find quotes about onboarding',
     reply: { quote: 'The setup took one call. After that, the team just used it.' } },
-  { name: 'Grok', logo: <LetterLogo t="G" color="#c9b6ff" />, at: [0, 476], ask: 'Set up a study on pricing',
+  { name: 'Grok', logo: <img src={grokLogo} alt="" className="size-full invert" />, at: [0, 476], ask: 'Set up a study on pricing',
     reply: { lines: [['Pricing perception study', 'Draft'], ['6 questions, ready to review', '']] } },
-  { name: 'Muse', logo: <LetterLogo t="M" color="#ffffff" />, at: [380, 476], ask: 'What do users say about onboarding?',
+  { name: 'Muse', logo: <img src={museLogo} alt="" className="size-full invert" />, at: [380, 476], ask: 'What do users say about onboarding?',
     reply: { lines: [['Wants a shorter first setup', '9'], ['Needs more examples', '5']] } },
 ];
 const BEATS = [900, 800, 1100, 800, 2700]; // ask · out · Frank works · back · answer
@@ -467,10 +464,10 @@ const LLMS = [
   { name: 'ChatGPT', dark: <img src={openaiLogo} alt="" className="size-full invert" />, light: <img src={openaiLogo} alt="" className="size-full" />,
     ask: 'Talk to this week’s new sign-ups about their first few days.',
     study: 'First-week onboarding', qs: ['What did you want to get done first?', 'Where did you get stuck?', 'What almost made you give up?'] },
-  { name: 'Grok', dark: <LetterLogo t="G" color="#c9b6ff" />, light: <LetterLogo t="G" color="#1a1714" />,
+  { name: 'Grok', dark: <img src={grokLogo} alt="" className="size-full invert" />, light: <img src={grokLogo} alt="" className="size-full" />,
     ask: 'Ask our power users how they would price a team plan.',
     study: 'Team plan pricing', qs: ['How does your team use it today?', 'Who decides on new tools?', 'What would a fair price per seat be?'] },
-  { name: 'Muse', dark: <LetterLogo t="M" color="#ffffff" />, light: <LetterLogo t="M" color="#1a1714" />,
+  { name: 'Muse', dark: <img src={museLogo} alt="" className="size-full invert" />, light: <img src={museLogo} alt="" className="size-full" />,
     ask: 'Find out why trial users never invite their team.',
     study: 'Team invites in the trial', qs: ['Who else would use this with you?', 'What stopped you from inviting them?', 'What would make sharing easier?'] },
 ];
@@ -807,7 +804,7 @@ function Hero({ reduce }) {
             <Rise as="h1" reduce={reduce} delay={0.06} id="mcp-title" className={'m-0 pb-1 leading-[1.05] text-white [text-wrap:balance] ' + (bare ? 'text-[clamp(36px,5.4vw,72px)] ' : 'text-[clamp(36px,4.6vw,60px)] ') + TITLE}>
               Run customer research from within your <span className="italic">favorite LLM</span>
             </Rise>
-            <Rise as="p" reduce={reduce} delay={0.14} data-agent-change="" className={'m-0 mt-5 max-w-[52ch] font-sans text-[17px] leading-[1.6] text-white/70 sm:mt-6' + (bare ? ' mx-auto [text-wrap:pretty]' : '')}>
+            <Rise as="p" reduce={reduce} delay={0.14} className={'m-0 mt-5 max-w-[52ch] font-sans text-[17px] leading-[1.6] text-white/70 sm:mt-6' + (bare ? ' mx-auto [text-wrap:pretty]' : '')}>
               Works with ChatGPT, Claude, Grok and Muse, plus other MCP clients that support remote servers with OAuth. Create studies, run voice interviews and explore transcripts without leaving your chat.
             </Rise>
             <Rise reduce={reduce} delay={0.22} className="mt-9">
@@ -821,52 +818,6 @@ function Hero({ reduce }) {
             <div className="sm:hidden"><AiChat reduce={reduce} /></div>
           </>) : <AiChat reduce={reduce} />}</Rise>}
         </div>
-      </div>
-    </section>
-  );
-}
-
-// ——— 2. Where it works: the tools from the live page (Claude, ChatGPT, Gemini, Copilot, Cursor), then any
-// MCP-compatible platform. Logos: the project's own (logos/), Gemini and Copilot from simple-icons.
-const TOOLS = [
-  ['Claude', <img src={claudeLogo} alt="" className="size-full" />],
-  ['ChatGPT', <img src={openaiLogo} alt="" className="size-full" />],
-  ['Grok', <LetterLogo t="G" color="#1a1714" />],
-  ['Muse', <LetterLogo t="M" color="#1a1714" />],
-];
-function Where({ reduce }) {
-  return (
-    <section aria-labelledby="mcp-where-title" className={SECTION + PAD}>
-      <div className="mx-auto grid max-w-[1312px] grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-16">
-        <div>
-          <ScrubText reduce={reduce}><Eyebrow align="start" className="mb-6 sm:mb-8">Where it works</Eyebrow></ScrubText>
-          <ScrubTitle reduce={reduce} id="mcp-where-title" className={H2}
-            lines={['Works with all major LLMs', 'and AI platforms']} />
-          {/* All plain Figtree: no lime highlighter and no Lora italic (user, 2026-11-24: "remove highlight", then "simple font"). */}
-        </div>
-        {/* Every tile the same size, its logo centred above its name (user, 2026-11-24: "align centre all icons"). The
-            logo and name are centred in the middle of the tile (user, 2026-11-24: "logos should be in the centre of
-            the box"); every label box is one line tall, so the logos also line up across each row. */}
-        <ul className="m-0 grid list-none auto-rows-fr grid-cols-2 gap-3 p-0 sm:grid-cols-3 lg:gap-4">
-          {TOOLS.map(([name, logo], i) => (
-            <ScrubText as="li" key={name} reduce={reduce} lag={i * 0.03} className="h-full">
-              <span {...(name === 'Grok' || name === 'Muse' ? { 'data-agent-change': '' } : {})} className="flex h-full min-h-[148px] flex-col items-center justify-center gap-3.5 rounded-[20px] bg-white px-4 py-6 text-center ring-1 ring-inset ring-[#1a1714]/[0.08]">
-                <span className="grid size-8 place-items-center"><span className="block size-8">{logo}</span></span>
-                <span className={FIG + ' text-[18px] leading-[1.2] tracking-[-0.01em] text-ink'}>{name}</span>
-              </span>
-            </ScrubText>
-          ))}
-          <ScrubText as="li" reduce={reduce} lag={0.15} className="h-full">
-            <span data-agent-change="" className="flex h-full min-h-[148px] flex-col items-center justify-center gap-3.5 rounded-[20px] bg-[#d1f899] px-4 py-6 text-center">
-              <img src={mcpLogo} alt="" className="block size-8" />
-              {/* The label box is one line tall, as in the other tiles, so this logo sits at the same height as theirs;
-                  the second line runs below it. */}
-              <span className="relative block h-[22px] w-full">
-                <span className={FIG + ' absolute inset-x-0 top-0 text-[15px] leading-[1.3] tracking-[-0.01em] text-ink [text-wrap:balance]'}>plus other MCP clients with remote server and OAuth support</span>
-              </span>
-            </span>
-          </ScrubText>
-        </ul>
       </div>
     </section>
   );
@@ -1058,15 +1009,7 @@ function Teams({ reduce }) {
 }
 
 // ——— 5. FAQ: the live page's seven questions.
-const MCP_FAQ = [
-  { q: 'What is the Frank MCP server?', a: ['Frank’s MCP server connects your Frank account to MCP clients that support remote servers with OAuth, including ChatGPT, Claude, Grok and Muse. This lets your AI assistant work with your Frank research, interviews, and transcripts, and, with the right permissions, create and manage research too.'] },
-  { q: 'What can I do with Frank through MCP?', a: ['You can use your AI assistant to work across the research lifecycle. Create research projects, access studies and interviews, read transcripts, explore customer responses, and analyze what people said.'] },
-  { q: 'Do I need to use a separate Frank workflow?', a: ['No. That’s the point. Once Frank is connected, you can work with your customer research from the AI environment you already use. You don’t need to copy transcripts into another tool or switch between platforms every time you have a question.'] },
-  { q: 'Can my AI create research with Frank?', a: ['Yes. With the appropriate permissions, your AI can create a research project in Frank. New research is created as a draft, so it isn’t published to participants without separate approval.'] },
-  { q: 'Can I analyze existing interviews?', a: ['Yes. Your connected AI can access your Frank research and interview transcripts, allowing you to ask questions, investigate themes, compare responses, and dig into what customers actually said.'] },
-  { q: 'Does connecting Frank give the AI access to everything in my account?', a: ['No. Access is permission-based. The connection only gets the permissions you approve, and actions that can change your account are separated from read-only access.'] },
-  { q: 'How do I connect Frank?', a: ['Connect Frank from your compatible AI client using the Frank MCP server. You’ll authenticate in your browser and approve the permissions once. After that, your AI can work with Frank according to the access you’ve granted.'] },
-];
+import { MCP_FAQS as MCP_FAQ } from '../lib/faqs';
 
 // ——— 6. Closing.
 function Closing({ reduce }) {
@@ -1096,8 +1039,11 @@ export default function McpPage() {
           hrefs={{ home: '/', pricing: '/pricing', voice: '/ai-voice-interviewer', docs: '/docs', blog: '/blog', cases: '/case-study', comparison: '/comparison', churn: '/use-case/ai-churn-interviews', mcp: '/mcp' }} />
         <main id="main">
           <Hero reduce={reduce} />
-          <FactsBlock blocks={MCP_FACTS} id="mcp-connect-title" className="pt-[clamp(64px,8vw,120px)]" />
-          <Where reduce={reduce} />
+          {/* "Connect Frank in 2 minutes" and "Where it works" in one section: the home page's card, inverted. */}
+          <div className="pt-[clamp(64px,8vw,120px)]">
+            <AgenticWorkflowF light guideHref="/docs/frank-mcp-connector" clients={CLIENTS_MCP} eyebrow="Where it works" lines={['Connect Frank', 'in 2 minutes']}
+              subtitle="Works with ChatGPT, Claude, Grok and Muse, plus other MCP clients with remote server and OAuth support. Approve access once in your browser. There is no API key to paste." />
+          </div>
           <How />
           <Teams reduce={reduce} />
           <div className="pt-[clamp(112px,13vw,200px)]">
